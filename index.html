@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gender & Society — Lesson 1 Reviewer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e17;
+    --surface: #1a1826;
+    --card: #221f33;
+    --accent: #e8b4b8;
+    --gold: #f5c842;
+    --teal: #5ecec8;
+    --text: #ede8f5;
+    --muted: #9b94b3;
+    --border: rgba(232,180,184,0.15);
+    --correct: #5ecec8;
+    --wrong: #e87c7c;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Decorative background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,180,184,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -150px; left: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(94,206,200,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* NAV */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 2rem;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15,14,23,0.85);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .nav-tabs {
+    display: flex; gap: 0.3rem;
+  }
+  .nav-tab {
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .nav-tab:hover { color: var(--text); border-color: var(--border); }
+  .nav-tab.active { background: var(--accent); color: #0f0e17; border-color: var(--accent); }
+
+  /* SECTIONS */
+  .section { display: none; padding: 2rem; max-width: 960px; margin: 0 auto; animation: fadeUp 0.4s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(232,180,184,0.12);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.1;
+    margin-bottom: 0.8rem;
+  }
+  .hero h1 em { color: var(--accent); font-style: italic; }
+  .hero p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .stat-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.8rem 1.4rem;
+    text-align: center;
+  }
+  .stat-pill .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+  }
+  .stat-pill .lbl {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* OVERVIEW CARDS */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+  }
+  .law-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .law-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+    transform-origin: left;
+  }
+  .law-card:hover { transform: translateY(-3px); border-color: rgba(232,180,184,0.35); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+  .law-card:hover::before { transform: scaleX(1); }
+  .law-card .year {
+    font-size: 0.7rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+  .law-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .law-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .law-card .tag {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 0.68rem;
+    color: var(--teal);
+    border: 1px solid rgba(94,206,200,0.3);
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+    letter-spacing: 0.08em;
+  }
+
+  /* DETAIL VIEW */
+  .detail-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+    transition: color 0.2s;
+    background: none;
+    border: none;
+    font-family: inherit;
+    padding: 0;
+  }
+  .detail-back:hover { color: var(--accent); }
+
+  .detail-header {
+    background: linear-gradient(135deg, var(--card) 0%, #1c1a2e 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .detail-header .year-badge {
+    display: inline-block;
+    background: rgba(245,200,66,0.12);
+    color: var(--gold);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    margin-bottom: 0.8rem;
+    border: 1px solid rgba(245,200,66,0.2);
+  }
+  .detail-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+  .detail-header .subtitle {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .points-list { display: flex; flex-direction: column; gap: 0.8rem; }
+  .point-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.3rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .point-item:hover { border-color: rgba(232,180,184,0.3); }
+  .point-num {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    background: rgba(232,180,184,0.12);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .point-content h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .point-content p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .summary-box {
+    background: linear-gradient(135deg, rgba(232,180,184,0.08), rgba(94,206,200,0.05));
+    border: 1px solid rgba(232,180,184,0.25);
+    border-radius: 14px;
+    padding: 1.4rem;
+    margin-top: 1.5rem;
+  }
+  .summary-box .label {
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .summary-box p {
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* FLASHCARDS */
+  .flashcard-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .fc-progress {
+    display: flex;
+    gap: 0.3rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .fc-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .fc-dot.done { background: var(--teal); border-color: var(--teal); }
+  .fc-dot.current { background: var(--accent); border-color: var(--accent); transform: scale(1.3); }
+
+  .flashcard {
+    width: 100%;
+    max-width: 620px;
+    perspective: 1200px;
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+  }
+  .flashcard-inner {
+    position: relative;
+    width: 100%;
+    min-height: 260px;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .fc-front, .fc-back {
+    position: absolute;
+    width: 100%; min-height: 260px;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 2.5rem;
+    text-align: center;
+  }
+  .fc-front {
+    background: linear-gradient(145deg, var(--card), #1c1a2e);
+    border: 1px solid var(--border);
+  }
+  .fc-back {
+    background: linear-gradient(145deg, rgba(94,206,200,0.1), rgba(94,206,200,0.04));
+    border: 1px solid rgba(94,206,200,0.25);
+    transform: rotateY(180deg);
+  }
+  .fc-hint {
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.2rem;
+  }
+  .fc-question {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    line-height: 1.4;
+  }
+  .fc-answer {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .fc-answer strong { color: var(--teal); }
+  .fc-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .fc-controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+  .btn {
+    padding: 0.6rem 1.5rem;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary { background: var(--accent); color: #0f0e17; border-color: var(--accent); }
+  .btn-primary:hover { background: #f0c5ca; color: #0f0e17; }
+  .fc-counter {
+    font-size: 0.82rem;
+    color: var(--muted);
+    min-width: 60px;
+    text-align: center;
+  }
+
+  /* QUIZ */
+  .quiz-wrap { max-width: 700px; margin: 0 auto; }
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+  }
+  .quiz-score-badge {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .quiz-score-badge span { color: var(--gold); font-weight: 600; }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--card);
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--teal));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .quiz-q {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    margin-bottom: 1.8rem;
+  }
+
+  .tf-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .tf-btn {
+    padding: 1.2rem;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  }
+  .tf-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-2px); }
+  .tf-btn.correct { border-color: var(--correct); background: rgba(94,206,200,0.12); color: var(--correct); }
+  .tf-btn.wrong   { border-color: var(--wrong); background: rgba(232,124,124,0.12); color: var(--wrong); }
+  .tf-btn:disabled { cursor: default; }
+
+  .quiz-feedback {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--muted);
+    display: none;
+  }
+  .quiz-feedback.show { display: block; animation: fadeUp 0.3s; }
+  .quiz-feedback.correct-fb { border-color: rgba(94,206,200,0.3); }
+  .quiz-feedback.wrong-fb   { border-color: rgba(232,124,124,0.3); }
+  .quiz-feedback .fb-head { font-weight: 600; margin-bottom: 0.3rem; }
+  .quiz-feedback .fb-head.c { color: var(--correct); }
+  .quiz-feedback .fb-head.w { color: var(--wrong); }
+
+  /* RESULTS */
+  .results-wrap {
+    text-align: center;
+    padding: 2rem 1rem;
+    animation: fadeUp 0.5s;
+  }
+  .score-circle {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    border: 4px solid var(--accent);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    margin: 1.5rem auto;
+    background: radial-gradient(circle, rgba(232,180,184,0.08), transparent);
+    box-shadow: 0 0 40px rgba(232,180,184,0.2);
+  }
+  .score-circle .big { font-family: 'DM Serif Display', serif; font-size: 2.8rem; color: var(--accent); }
+  .score-circle .total { font-size: 0.78rem; color: var(--muted); }
+  .result-msg { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .result-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+  .result-breakdown {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem;
+    max-width: 400px; margin: 0 auto 2rem;
+  }
+  .rb-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem; }
+  .rb-item .v { font-size: 1.5rem; font-family: 'DM Serif Display', serif; }
+  .rb-item .l { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .rb-correct .v { color: var(--correct); }
+  .rb-wrong .v { color: var(--wrong); }
+  .rb-pct .v { color: var(--gold); }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .nav { padding: 1rem; }
+    .nav-tab { padding: 0.35rem 0.65rem; font-size: 0.75rem; }
+    .section { padding: 1.2rem; }
+    .tf-options { grid-template-columns: 1fr; }
+    .result-breakdown { grid-template-columns: repeat(3,1fr); gap: 0.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">Gender &amp; Society</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('home')">Overview</button>
+    <button class="nav-tab" onclick="showSection('flashcards')">Flashcards</button>
+    <button class="nav-tab" onclick="showSection('quiz')">Quiz</button>
+  </div>
+</nav>
+
+<!-- HOME / OVERVIEW -->
+<div class="section active" id="sec-home">
+  <div class="hero">
+    <div class="hero-tag">BSBA 2A · Lesson 1</div>
+    <h1>Legal Basis for the Study of<br><em>Gender and Society</em></h1>
+    <p>Review all six legal frameworks that form the foundation of Gender and Society in Philippine higher education.</p>
+  </div>
+  <div class="stats-row">
+    <div class="stat-pill"><div class="num">6</div><div class="lbl">Legal Bases</div></div>
+    <div class="stat-pill"><div class="num">10</div><div class="lbl">Quiz Items</div></div>
+    <div class="stat-pill"><div class="num">12</div><div class="lbl">Flashcards</div></div>
+  </div>
+
+  <!-- cards — click to expand detail -->
+  <div id="overview-cards">
+    <div class="cards-grid">
+      <div class="law-card" onclick="showDetail(0)">
+        <div class="year">2015 · Philippines</div>
+        <h3>CHED Memorandum Order No. 1, s. 2015</h3>
+        <p>Establishes policies and guidelines on Gender and Development in higher education institutions.</p>
+        <span class="tag">National Policy</span>
+      </div>
+      <div class="law-card" onclick="showDetail(1)">
+        <div class="year">1979 / 1981 · International</div>
+        <h3>CEDAW</h3>
+        <p>Convention on the Elimination of All Forms of Discrimination Against Women — the "International Bill of Rights for Women."</p>
+        <span class="tag">UN Treaty</span>
+      </div>
+      <div class="law-card" onclick="showDetail(2)">
+        <div class="year">1987 · Philippines</div>
+        <h3>1987 Constitution · Art. II, Sec. 14</h3>
+        <p>Recognizes women's role in nation-building and guarantees fundamental equality before the law.</p>
+        <span class="tag">Constitutional</span>
+      </div>
+      <div class="law-card" onclick="showDetail(3)">
+        <div class="year">1992 · Philippines</div>
+        <h3>Republic Act No. 7192</h3>
+        <p>Women in Development and Nation-Building Act — removes barriers and ensures equal opportunities for women.</p>
+        <span class="tag">National Law</span>
+      </div>
+      <div class="law-card" onclick="showDetail(4)">
+        <div class="year">1995 · International</div>
+        <h3>Beijing Platform for Action</h3>
+        <p>Global commitment by 189 countries to achieve gender equality and women's empowerment in all areas of life.</p>
+        <span class="tag">International Agreement</span>
+      </div>
+      <div class="law-card" onclick="showDetail(5)">
+        <div class="year">2009 · Philippines</div>
+        <h3>Republic Act No. 9710</h3>
+        <p>Magna Carta of Women — comprehensive women's human rights law protecting women from discrimination and violence.</p>
+        <span class="tag">National Law</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAIL VIEWS (hidden by default) -->
+  <div id="detail-view" style="display:none">
+    <button class="detail-back" onclick="hideDetail()">← Back to Overview</button>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<!-- FLASHCARDS -->
+<div class="section" id="sec-flashcards">
+  <div class="section-title">Flashcards</div>
+  <div class="section-sub">Click a card to reveal the answer. Work through all 12.</div>
+  <div class="flashcard-container">
+    <div class="fc-progress" id="fc-dots"></div>
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="flashcard-inner">
+        <div class="fc-front">
+          <div class="fc-hint">Click to reveal</div>
+          <div class="fc-question" id="fc-q"></div>
+        </div>
+        <div class="fc-back">
+          <div class="fc-icon">💡</div>
+          <div class="fc-answer" id="fc-a"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-controls">
+      <button class="btn" onclick="fcNav(-1)">← Prev</button>
+      <div class="fc-counter" id="fc-counter">1 / 12</div>
+      <button class="btn btn-primary" onclick="fcNav(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="section" id="sec-quiz">
+  <div class="quiz-wrap">
+    <div id="quiz-body">
+      <div class="quiz-header">
+        <div class="section-title" style="margin-bottom:0">True or False Quiz</div>
+        <div class="quiz-score-badge">Score: <span id="live-score">0</span>/<span id="live-total">0</span></div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="q-progress" style="width:0%"></div></div>
+      <div class="quiz-q" id="q-text"></div>
+      <div class="tf-options">
+        <button class="tf-btn" id="btn-true"  onclick="answer(true)">✓ True</button>
+        <button class="tf-btn" id="btn-false" onclick="answer(false)">✗ False</button>
+      </div>
+      <div class="quiz-feedback" id="q-feedback">
+        <div class="fb-head" id="fb-head"></div>
+        <div id="fb-body"></div>
+      </div>
+      <div style="text-align:right">
+        <button class="btn btn-primary" id="btn-next" onclick="nextQ()" style="display:none">Next →</button>
+      </div>
+    </div>
+    <div id="quiz-results" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+/* ===== DATA ===== */
+const laws = [
+  {
+    year: '2015',
+    badge: 'National Policy',
+    title: 'CHED Memorandum Order No. 1, s. 2015',
+    subtitle: 'Establishing the Policies and Guidelines on Gender and Development in the Commission on Higher Education and Higher Education Institutions (HEIs).',
+    purpose: 'To mainstream Gender and Development (GAD) in all colleges and universities in the Philippines.',
+    points: [
+      { h: 'Gender Equality in Schools', p: 'All schools must ensure that women and men have equal rights, opportunities, and treatment in education.' },
+      { h: 'Gender-Responsive Curriculum', p: 'Colleges and universities must include gender perspectives in subjects, programs, and activities. This is why many schools now offer Gender and Society as a General Education subject.' },
+      { h: 'Safe and Gender-Fair Environment', p: 'Schools must provide a safe, inclusive, and respectful space for all students, free from gender-based discrimination, harassment, or violence.' },
+      { h: 'Capacity-Building', p: 'Teachers, staff, and administrators should be trained in gender sensitivity so they can apply it in teaching and school policies.' },
+      { h: 'Support for GAD Program', p: 'Schools should create their own Gender and Development programs, with proper budget allocation, to promote gender awareness.' },
+    ],
+    summary: 'CHED Memo No. 1, s. 2015 is the official guideline that requires colleges and universities to integrate gender equality and gender sensitivity in their teaching, policies, and environment. It is one of the main reasons why Gender and Society is taught in higher education today.',
+  },
+  {
+    year: '1979 / 1981',
+    badge: 'UN Treaty',
+    title: 'CEDAW (1981)',
+    subtitle: 'Convention on the Elimination of All Forms of Discrimination Against Women — an international agreement adopted by the UN in 1979 and ratified by the Philippines in 1981.',
+    purpose: 'Often called the "International Bill of Rights for Women," it calls on countries to end discrimination against women in all forms.',
+    points: [
+      { h: 'End Discrimination', p: 'Eliminate discrimination against women in all forms — laws, practices, traditions, workplace, school, etc.' },
+      { h: 'Promote Gender Equality', p: 'Ensure that women and men have equal rights and opportunities in education, work, politics, and family life.' },
+      { h: 'Take Action', p: 'Countries must pass laws, create programs, or change policies to protect women\'s rights.' },
+      { h: 'CEDAW and Education', p: 'Calls for equal access to education at all levels and removal of gender stereotypes from textbooks, classrooms, and learning materials.' },
+      { h: 'Influence in the Philippines', p: 'Ratification in 1981 influenced the creation of the Magna Carta of Women (RA 9710), RA 7192, and gender policies from CHED and DepEd.' },
+    ],
+    summary: 'CEDAW (1981) is an international agreement that the Philippines signed, which requires the country to eliminate discrimination against women and promote gender equality, especially in education. It is one of the main international legal bases for teaching Gender and Society.',
+  },
+  {
+    year: '1987',
+    badge: 'Constitutional',
+    title: '1987 Philippine Constitution, Article II, Section 14',
+    subtitle: '"The State recognizes the role of women in nation-building, and shall ensure the fundamental equality before the law of women and men."',
+    purpose: 'This constitutional provision guarantees that women and men are treated equally before the law, and acknowledges women\'s vital role in building the nation.',
+    points: [
+      { h: 'Women in Nation-Building', p: 'Women are important contributors to building the nation, not just men.' },
+      { h: 'Equality Before the Law', p: 'Women and men must be equal before the law — no one should be discriminated against because of gender.' },
+      { h: 'Highest Legal Authority', p: 'Since this is in the Constitution — the highest law — it is a strong and unassailable legal basis for gender equality.' },
+      { h: 'Connection to Education', p: 'Supports the inclusion of subjects like Gender and Society, helping students understand gender roles, rights, and responsibilities.' },
+    ],
+    summary: 'Article II, Section 14 of the 1987 Constitution makes it clear that the Philippines values gender equality and the role of women in nation-building. This is why schools integrate gender sensitivity and offer subjects like Gender and Society.',
+  },
+  {
+    year: '1992',
+    badge: 'National Law',
+    title: 'Republic Act No. 7192 (1992)',
+    subtitle: 'Women in Development and Nation-Building Act — signed into law on February 12, 1992.',
+    purpose: 'To remove barriers for women and ensure they are given equal opportunities as men in all aspects of development.',
+    points: [
+      { h: 'Equal Participation', p: 'Women have the right to participate in development programs of the government and private sector, at all levels of planning, decision-making, and implementation.' },
+      { h: 'Equal Access to Resources', p: 'Women can own, use, and control property, including land and credit (bank loans, financial assistance).' },
+      { h: 'Education and Training', p: 'Women must have equal access to scholarships and training in all fields, including areas traditionally dominated by men (e.g., engineering, law enforcement, military).' },
+      { h: 'Equal Employment Opportunities', p: 'Women must have equal chances in hiring, promotion, and benefits in workplaces.' },
+      { h: 'IRR Mandates', p: 'Government agencies must ensure women are represented in programs; financial institutions must allow women to apply for credit on equal terms.' },
+    ],
+    summary: 'RA 7192 (Women in Development and Nation-Building Act) and its IRR (1992) guarantee that women have the same rights and opportunities as men in education, work, property ownership, and decision-making. It supports the teaching of Gender and Society to promote awareness of gender equality.',
+  },
+  {
+    year: '1995',
+    badge: 'International Agreement',
+    title: 'Beijing Platform for Action (1995)',
+    subtitle: 'Outcome of the Fourth World Conference on Women held in Beijing, China in September 1995. Adopted by 189 countries, including the Philippines.',
+    purpose: 'To create a world where women and men are equal in all areas of life — education, politics, work, health, and family.',
+    points: [
+      { h: 'Global Commitment', p: 'Considered one of the most important international commitments to achieving gender equality and women\'s empowerment.' },
+      { h: 'Equal Access to Education', p: 'Countries must make sure girls and women have equal access to education at all levels.' },
+      { h: 'Remove Stereotypes', p: 'Emphasizes eliminating gender stereotypes in school curricula and teaching materials.' },
+      { h: 'Influence in the Philippines', p: 'Influenced the Magna Carta of Women (RA 9710, 2009), CHED gender mainstreaming policies, and the inclusion of Gender and Society in higher education.' },
+    ],
+    summary: 'The Beijing Platform for Action (1995) is a global agreement that calls on countries, including the Philippines, to promote gender equality and women\'s empowerment in all areas, especially education. It provides an international legal basis for teaching Gender and Society.',
+  },
+  {
+    year: '2009',
+    badge: 'National Law',
+    title: 'Republic Act No. 9710 — Magna Carta of Women (2009)',
+    subtitle: 'A comprehensive women\'s human rights law signed into law on August 14, 2009.',
+    purpose: 'Ensures that women enjoy the same rights and opportunities as men in all aspects of life — education, work, health, politics, and society — while protecting them from discrimination and violence.',
+    points: [
+      { h: 'Non-Discrimination', p: 'No woman should be denied rights or opportunities just because she is a woman.' },
+      { h: 'Substantive Equality', p: 'Goes beyond "equal treatment" — ensures that women have real, practical access to opportunities.' },
+      { h: 'Education', p: 'Schools must integrate gender sensitivity and women\'s rights in their curriculum, with equal access to all courses, scholarships, and training.' },
+      { h: 'Protection from Violence', p: 'The State must protect women from gender-based violence, whether at home, in school, at work, or in public spaces.' },
+      { h: 'Health and Employment Rights', p: 'Women must have access to quality health care and equal pay/opportunities in workplaces.' },
+      { h: 'Representation and Participation', p: 'Women must be represented in government bodies, decision-making, and policy-making.' },
+    ],
+    summary: 'RA 9710 or the Magna Carta of Women (2009) is a landmark law that guarantees women\'s rights and gender equality in the Philippines. It specifically requires the integration of gender sensitivity and women\'s rights education in schools, making it one of the strongest legal foundations for teaching Gender and Society.',
+  },
+];
+
+const flashcards = [
+  { q: 'What is CHED MO No. 1, s. 2015?', a: '<strong>CHED Memorandum Order No. 1, s. 2015</strong> establishes policies on Gender and Development in HEIs. It requires mainstreaming GAD in all colleges and universities, including gender-responsive curricula and safe learning environments.' },
+  { q: 'What does CEDAW stand for?', a: '<strong>Convention on the Elimination of All Forms of Discrimination Against Women</strong> — adopted by the UN in 1979, ratified by the Philippines in 1981. Known as the "International Bill of Rights for Women."' },
+  { q: 'What does Article II, Section 14 of the 1987 Philippine Constitution say?', a: '"The State recognizes the role of women in nation-building, and shall ensure the <strong>fundamental equality before the law</strong> of women and men."' },
+  { q: 'What is the full title of Republic Act No. 7192?', a: '<strong>Women in Development and Nation-Building Act</strong>, signed February 12, 1992. It ensures equal opportunities for women in education, work, resource ownership, and development programs.' },
+  { q: 'What is the Beijing Platform for Action?', a: 'A global agreement from the Fourth World Conference on Women (Beijing, 1995), adopted by <strong>189 countries</strong> including the Philippines, committing to gender equality and women\'s empowerment.' },
+  { q: 'What is RA 9710 also known as?', a: '<strong>Magna Carta of Women</strong> — signed August 14, 2009. A comprehensive women\'s human rights law ensuring equality, non-discrimination, and gender sensitivity education in schools.' },
+  { q: 'Which law requires schools to have a Gender and Development (GAD) program?', a: '<strong>CHED MO No. 1, s. 2015</strong> requires HEIs to create GAD programs with proper budget allocation.' },
+  { q: 'Which international document influenced the creation of RA 9710 and RA 7192 in the Philippines?', a: '<strong>CEDAW (1981)</strong> — its ratification legally bound the Philippines to eliminate discrimination against women, leading to landmark gender equality laws.' },
+  { q: 'What does RA 7192 say about scholarships and land ownership?', a: 'Women must have <strong>equal access to scholarships and training</strong> in all fields, and can own, use, and control property including <strong>land and credit</strong>.' },
+  { q: 'What are the 12 Critical Areas of Concern under the Beijing Platform for Action?', a: 'The BPfA identified areas like <strong>education, health, violence, economy, power and decision-making, human rights</strong>, and media — calling for government action in each.' },
+  { q: 'Name one key provision of RA 9710 relating to education.', a: 'Schools must <strong>integrate gender sensitivity and women\'s rights into their curriculum</strong> and provide equal access to all courses and scholarships.' },
+  { q: 'Why is Article II, Section 14 considered a strong legal basis for gender equality education?', a: 'Because it is part of the <strong>1987 Constitution</strong> — the highest law of the Philippines — making gender equality a constitutional mandate that cannot be overridden by other laws.' },
+];
+
+const quizData = [
+  { q: 'CHED MO No. 1, s. 2015 requires all colleges and universities to integrate gender perspectives into their curriculum, policies, and programs.', ans: true, explanation: 'The memo mandates mainstreaming Gender and Development (GAD) in higher education, including curriculum and institutional policies.' },
+  { q: 'CEDAW, adopted by the UN in 1979, was ratified by the Philippines in 1981, and it is often called the "International Bill of Rights for Women."', ans: true, explanation: 'CEDAW is an international treaty that promotes women\'s rights and gender equality, and the Philippines ratified it in 1981.' },
+  { q: 'The 1987 Philippine Constitution, Article II, Section 14, states that women are considered secondary contributors to nation-building and are not guaranteed equal rights under the law.', ans: false, explanation: 'The Constitution explicitly recognizes women\'s important role in nation-building and guarantees equality before the law for both men and women.' },
+  { q: 'Republic Act No. 7192 (Women in Development and Nation-Building Act of 1992) guarantees women equal access to scholarships, training, property ownership, and participation in government programs.', ans: true, explanation: 'RA 7192 ensures equal opportunities for women in education, resources, and development participation.' },
+  { q: 'The Beijing Platform for Action (1995) was signed only by developed countries and did not include the Philippines.', ans: false, explanation: 'The Philippines is one of the 189 countries that adopted the BPfA, committing to promote gender equality and women\'s empowerment.' },
+  { q: 'RA 9710 or the Magna Carta of Women (2009) is a comprehensive law that protects women\'s rights, ensures gender equality, and requires schools to integrate gender sensitivity education.', ans: true, explanation: 'RA 9710 provides protection, equal opportunities, and mandates gender-related education in institutions.' },
+  { q: 'One of the provisions of CHED MO No. 1, s. 2015 is to provide a safe and gender-fair environment in schools, free from discrimination and harassment.', ans: true, explanation: 'The memo emphasizes creating safe and inclusive learning spaces where gender-based violence and discrimination are not tolerated.' },
+  { q: 'CEDAW only focuses on employment rights for women and does not mention education or the removal of stereotypes in schools.', ans: false, explanation: 'CEDAW covers multiple aspects of women\'s rights, including education, and calls for the removal of gender stereotypes in learning materials.' },
+  { q: 'RA 7192 and its Implementing Rules and Regulations (IRR) require that women have equal access to credit, loans, and land ownership.', ans: true, explanation: 'One of the main goals of RA 7192 is to ensure women\'s equal access to financial and property resources.' },
+  { q: 'The Beijing Platform for Action and RA 9710 both emphasize the importance of education as a tool for promoting gender equality and women\'s empowerment.', ans: true, explanation: 'Both frameworks highlight education as a foundation for breaking stereotypes, providing opportunities, and ensuring equality for women.' },
+];
+
+/* ===== NAVIGATION ===== */
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  const map = { home: 0, flashcards: 1, quiz: 2 };
+  tabs[map[id]].classList.add('active');
+  if (id === 'flashcards') initFlashcards();
+  if (id === 'quiz') initQuiz();
+}
+
+/* ===== DETAIL VIEW ===== */
+function showDetail(i) {
+  const law = laws[i];
+  document.getElementById('overview-cards').style.display = 'none';
+  document.getElementById('detail-view').style.display = 'block';
+  document.getElementById('detail-content').innerHTML = `
+    <div class="detail-header">
+      <div class="year-badge">${law.year} · ${law.badge}</div>
+      <h2>${law.title}</h2>
+      <div class="subtitle">${law.subtitle}</div>
+    </div>
+    <div class="points-list">
+      ${law.points.map((pt, idx) => `
+        <div class="point-item">
+          <div class="point-num">${idx + 1}</div>
+          <div class="point-content">
+            <h4>${pt.h}</h4>
+            <p>${pt.p}</p>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="summary-box">
+      <div class="label">In Summary</div>
+      <p>${law.summary}</p>
+    </div>
+  `;
+}
+function hideDetail() {
+  document.getElementById('overview-cards').style.display = 'block';
+  document.getElementById('detail-view').style.display = 'none';
+}
+
+/* ===== FLASHCARDS ===== */
+let fcIndex = 0;
+function initFlashcards() {
+  fcIndex = 0;
+  renderFC();
+}
+function renderFC() {
+  const fc = flashcards[fcIndex];
+  document.getElementById('fc-q').textContent = fc.q;
+  document.getElementById('fc-a').innerHTML = fc.a;
+  document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${flashcards.length}`;
+  document.getElementById('flashcard').classList.remove('flipped');
+  // dots
+  let dots = '';
+  flashcards.forEach((_, i) => {
+    const cls = i < fcIndex ? 'done' : (i === fcIndex ? 'current' : '');
+    dots += `<div class="fc-dot ${cls}"></div>`;
+  });
+  document.getElementById('fc-dots').innerHTML = dots;
+}
+function flipCard() {
+  document.getElementById('flashcard').classList.toggle('flipped');
+}
+function fcNav(dir) {
+  fcIndex = (fcIndex + dir + flashcards.length) % flashcards.length;
+  renderFC();
+}
+
+/* ===== QUIZ ===== */
+let qIndex = 0, qScore = 0, qAnswered = false;
+function initQuiz() {
+  qIndex = 0; qScore = 0; qAnswered = false;
+  document.getElementById('quiz-body').style.display = 'block';
+  document.getElementById('quiz-results').style.display = 'none';
+  renderQ();
+}
+function renderQ() {
+  const q = quizData[qIndex];
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-progress').style.width = `${(qIndex / quizData.length) * 100}%`;
+  document.getElementById('live-score').textContent = qScore;
+  document.getElementById('live-total').textContent = qIndex;
+  ['btn-true', 'btn-false'].forEach(id => {
+    const b = document.getElementById(id);
+    b.className = 'tf-btn';
+    b.disabled = false;
+  });
+  document.getElementById('q-feedback').classList.remove('show', 'correct-fb', 'wrong-fb');
+  document.getElementById('btn-next').style.display = 'none';
+  qAnswered = false;
+}
+function answer(val) {
+  if (qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qIndex];
+  const correct = val === q.ans;
+  if (correct) qScore++;
+  const trueBtn  = document.getElementById('btn-true');
+  const falseBtn = document.getElementById('btn-false');
+  trueBtn.disabled = falseBtn.disabled = true;
+  if (q.ans === true)  { trueBtn.classList.add('correct'); }
+  else                 { falseBtn.classList.add('correct'); }
+  if (!correct) {
+    if (val === true) trueBtn.classList.add('wrong');
+    else falseBtn.classList.add('wrong');
+  }
+  const fb = document.getElementById('q-feedback');
+  document.getElementById('fb-head').className = 'fb-head ' + (correct ? 'c' : 'w');
+  document.getElementById('fb-head').textContent = correct ? '✓ Correct!' : '✗ Incorrect';
+  document.getElementById('fb-body').textContent = q.explanation;
+  fb.classList.add('show', correct ? 'correct-fb' : 'wrong-fb');
+  document.getElementById('btn-next').style.display = 'inline-block';
+  document.getElementById('live-score').textContent = qScore;
+  document.getElementById('live-total').textContent = qIndex + 1;
+}
+function nextQ() {
+  qIndex++;
+  if (qIndex >= quizData.length) { showResults(); return; }
+  renderQ();
+}
+function showResults() {
+  document.getElementById('quiz-body').style.display = 'none';
+  const pct = Math.round((qScore / quizData.length) * 100);
+  let msg, sub;
+  if (pct === 100) { msg = 'Perfect Score! 🎉'; sub = 'Outstanding! You know this material cold.'; }
+  else if (pct >= 80) { msg = 'Great Job! 🌟'; sub = 'You have a strong grasp of the legal bases.'; }
+  else if (pct >= 60) { msg = 'Good Effort! 📚'; sub = 'Review the laws you missed and try again.'; }
+  else { msg = 'Keep Studying! 💪'; sub = 'Go back to the Overview and Flashcards for more practice.'; }
+  document.getElementById('quiz-results').innerHTML = `
+    <div class="results-wrap">
+      <div class="result-msg">${msg}</div>
+      <div class="result-sub">${sub}</div>
+      <div class="score-circle">
+        <div class="big">${qScore}</div>
+        <div class="total">out of ${quizData.length}</div>
+      </div>
+      <div class="result-breakdown">
+        <div class="rb-item rb-correct"><div class="v">${qScore}</div><div class="l">Correct</div></div>
+        <div class="rb-item rb-wrong"><div class="v">${quizData.length - qScore}</div><div class="l">Wrong</div></div>
+        <div class="rb-item rb-pct"><div class="v">${pct}%</div><div class="l">Score</div></div>
+      </div>
+      <button class="btn btn-primary" onclick="initQuiz()">Retake Quiz</button>
+    </div>
+  `;
+  document.getElementById('quiz-results').style.display = 'block';
+}
+</script>
+</body>
+</html>
