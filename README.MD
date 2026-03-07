@@ -71,4 +71,4 @@ This project is licensed under the [MIT License](LICENSE).
 ## 👤 Author
 
 **VexWorks12 (Marc Stephen)**  
-BSBA 2A
+BSIT 2A
